@@ -19,7 +19,6 @@ For example, when configuring a built-in feature:
 Because Elpaca does most of its work asynchronously, you may need to rework configuration which relied on straight's synchronicity.
 For example, in order to use Elpaca's use-package integration at the top-level of your init file, you'll need to call `elpaca-wait`.
 This will block until Elpaca processes everything it has queued up to the point of the call.
-For example:
 
 ```emacs-lisp
 (elpaca elpaca-use-package
