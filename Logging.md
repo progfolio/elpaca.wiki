@@ -14,6 +14,14 @@ Don't display the log when the `elpaca-delete` command is run:
 (setf (alist-get 'elpaca-delete elpaca-log-command-queries) 'silent))
 ```
 
+Override silent commands:
+
+```emacs-lisp
+(setf (alist-get '(eval-buffer eval-region eval-defun eval-last-sexp org-ctrl-c-ctrl-c)
+                 elpaca-log-command-queries nil nil #'equal)
+      "#unique | !finished")
+```
+
 # How to disable logging
 
 See the `elpaca-log-functions` user option.
@@ -31,3 +39,36 @@ Temporarily:
   ;; Do work
 )
 ```
+
+# Auto-hiding the elpaca-log buffer
+
+Add a function which closes the log on success queue processing to `elpaca-post-queue-hook`:
+
+```emacs-lisp
+(defun +elpaca-hide-successful-log ()
+  "Hide Elpaca log buffer if queues processed successfully."
+  (if-let ((incomplete (cl-find 'incomplete elpaca--queues :key #'elpaca-q<-status))
+           ((elpaca-q<-elpacas incomplete)))
+      nil
+    (when-let ((log (bound-and-true-p elpaca-log-buffer))
+               (window (get-buffer-window log t))) ;; log buffer visible
+      (with-selected-window window (quit-window 'kill window)))))
+
+(add-hook 'elpaca-post-queue-hook #'+elpaca-hide-successful-log)
+```
+
+
+# Customizing the position of the elpaca-log buffer
+
+`display-buffer-alist` can be used to customize the position of windows.
+For example, to display the log at the bottom of the frame:
+
+```emacs-lisp
+(add-to-list 'display-buffer-alist '("\\*elpaca-log\\*" (display-buffer-reuse-window display-buffer-at-bottom)))
+```
+
+See the following resources for more info:
+
+- https://www.gnu.org/software/emacs/manual/html_node/elisp/The-Zen-of-Buffer-Display.html
+- https://www.masteringemacs.org/article/demystifying-emacs-window-manager
+
