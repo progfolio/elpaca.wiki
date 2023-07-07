@@ -42,6 +42,14 @@ Temporarily:
 
 # Auto-hiding the elpaca-log buffer
 
+Define a variable to store the commands to auto-hide the log buffer for:
+
+```emacs-lisp
+(defvar +elpaca-hide-log-commands '( eval-buffer eval-region eval-defun
+                                     eval-last-sexp org-ctrl-c-ctrl-c)
+  "List of commands for which a successfully processed log is auto hidden.")
+```
+
 Add a function which closes the log on success queue processing to `elpaca-post-queue-hook`:
 
 ```emacs-lisp
@@ -51,7 +59,8 @@ Add a function which closes the log on success queue processing to `elpaca-post-
            ((elpaca-q<-elpacas incomplete)))
       nil
     (when-let ((log (bound-and-true-p elpaca-log-buffer))
-               (window (get-buffer-window log t))) ;; log buffer visible
+               (window (get-buffer-window log t)) ;; log buffer visible
+               ((member last-command +elpaca-hide-log-commands)))
       (with-selected-window window (quit-window 'kill window)))))
 
 (add-hook 'elpaca-post-queue-hook #'+elpaca-hide-successful-log)
