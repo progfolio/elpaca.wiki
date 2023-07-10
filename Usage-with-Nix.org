@@ -1,0 +1,41 @@
+#+begin_quote
+The experimentation I have performed with Nix installed Emacs packages have unfortunately been limited to PDF-Tools only. Therefore do take the information I have provided in this wiki-page with a grain of salt.
+
+If you are more knowledgeable about this subject, please do contribute to this wiki-page to help other Elpaca users out!
+#+end_quote
+
+
+** PDF-Tools
+
+~PDF-Tools~ relies on a binary file called ~epdfinfo~ to display PDF-files to the reader. Because of this, Emacs is forced to compile that binary file before ~PDF-Tools~ is able to function as intended.
+
+Luckily for the Nix user, Nixpkgs already automates this process! For us to pull the binary file from Nixpkgs, we ought to ~emacsPackages.pdf-tools~ to our installed packages.
+
+This binary file is, unfortunately, not available to Emacs by default. Therefore we have to inform Elpaca about its whereabouts. This can be achieved by simply treating the package as if it was a native Emacs Package.
+
+*** Solution?
+
+Steps to achieving a working ~PDF-Tools~ installation through Elpaca:
+1. Add ~:elpaca nil~ to prevent Elpaca from compiling the binary. (managed by Nix)
+2. Move ~(pdf-tools-install)~ from ~:init~ and/or ~:config~ to ~:custom~.
+
+
+The final result should look something similar to the code-block provided below.
+
+#+begin_src emacs-lisp
+(use-package pdf-tools
+  :elpaca nil
+  :custom (pdf-tools-install))
+#+end_src
+
+*** WARNING!
+
+Moving the ~(pdf-tools-install)~ around in your ~(use-package pdf-tools)~ deceleration does not always result in a positive change. A slight change could prevent ~PDF-Tools~ from detecting ~epdfinfo~!
+
+Example: an undetectable binary scenario experienced in ~PDF-Tools~.
+
+#+begin_src emacs-lisp
+(use-package pdf-tools
+  :elpaca nil
+  :config (pdf-tools-install))
+#+end_src
