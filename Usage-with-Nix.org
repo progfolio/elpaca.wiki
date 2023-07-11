@@ -17,25 +17,16 @@ This binary file is, unfortunately, not available to Emacs by default. Therefore
 
 Steps to achieving a working ~PDF-Tools~ installation through Elpaca:
 1. Add ~:elpaca nil~ to prevent Elpaca from compiling the binary. (managed by Nix)
-2. Move ~(pdf-tools-install)~ from ~:init~ and/or ~:config~ to ~:custom~.
-
 
 The final result should look something similar to the code-block provided below.
 
 #+begin_src emacs-lisp
 (use-package pdf-tools
-  :elpaca nil
-  :custom (pdf-tools-install))
+  :elpaca nil)
 #+end_src
 
-*** WARNING!
+***** BE WARNED!
+Do not attempt any of the steps below, because they could prevent =PDF-Tools= from recognizing the ~epdfinfo~ binary file!
 
-Moving the ~(pdf-tools-install)~ around in your ~(use-package pdf-tools)~ deceleration does not always result in a positive change. A slight change could prevent ~PDF-Tools~ from detecting ~epdfinfo~!
-
-Example: an undetectable binary scenario experienced in ~PDF-Tools~.
-
-#+begin_src emacs-lisp
-(use-package pdf-tools
-  :elpaca nil
-  :config (pdf-tools-install))
-#+end_src
+1. Use ~use-package~'s ~:defer~ functionality on =PDF-Tools=.
+2. Mention either ~pdf-tools-install~ or ~pdf-loader-install~ in your ~use-package~ definition.
