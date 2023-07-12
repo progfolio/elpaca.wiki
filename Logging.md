@@ -54,14 +54,16 @@ Add a function which closes the log on success queue processing to `elpaca-post-
 
 ```emacs-lisp
 (defun +elpaca-hide-successful-log ()
-  "Hide Elpaca log buffer if queues processed successfully."
-  (if-let ((incomplete (cl-find 'incomplete elpaca--queues :key #'elpaca-q<-status))
-           ((elpaca-q<-elpacas incomplete)))
-      nil
-    (when-let ((log (bound-and-true-p elpaca-log-buffer))
-               (window (get-buffer-window log t)) ;; log buffer visible
-               ((member last-command +elpaca-hide-log-commands)))
-      (with-selected-window window (quit-window 'kill window)))))
+    "Hide Elpaca log buffer if queues processed successfully."
+    (message "this: %S last: %S" this-command last-command)
+    (if-let ((incomplete (cl-find 'incomplete elpaca--queues :key #'elpaca-q<-status))
+             ((elpaca-q<-elpacas incomplete)))
+        nil
+      (when-let ((log (bound-and-true-p elpaca-log-buffer))
+                 (window (get-buffer-window log t)) ;; log buffer visible
+                 ((or (member last-command +elpaca-hide-log-commands)
+                      (member this-command +elpaca-hide-log-commands))))
+        (with-selected-window window (quit-window 'kill window)))))
 
 (add-hook 'elpaca-post-queue-hook #'+elpaca-hide-successful-log)
 ```
