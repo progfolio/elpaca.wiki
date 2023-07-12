@@ -1,32 +1,13 @@
-#+begin_quote
-The experimentation I have performed with Nix installed Emacs packages have unfortunately been limited to PDF-Tools only. Therefore do take the information I have provided in this wiki-page with a grain of salt.
+# Developer's Note
 
-If you are more knowledgeable about this subject, please do contribute to this wiki-page to help other Elpaca users out!
-#+end_quote
+I do not use Nix. The information on this page has been contributed by Nix users.
 
+## pdf-tools
 
-** PDF-Tools
+The `pdf-tools` package depends on the `epdfinfo` binary.
+If you opt to install the package via Nix (e.g. by adding `emacsPackages.pdf-tools` to your installed packages) you'll want to prevent Elpaca from installing the package.
+For example:
 
-~PDF-Tools~ relies on a binary file called ~epdfinfo~ to display PDF-files to the reader. Because of this, Emacs is forced to compile that binary file before ~PDF-Tools~ is able to function as intended.
-
-Luckily for the Nix user, Nixpkgs already automates this process! For us to pull the binary file from Nixpkgs, we ought to ~emacsPackages.pdf-tools~ to our installed packages.
-
-This binary file is, unfortunately, not available to Emacs by default. Therefore we have to inform Elpaca about its whereabouts. This can be achieved by simply treating the package as if it was a native Emacs Package.
-
-*** Solution?
-
-Steps to achieving a working ~PDF-Tools~ installation through Elpaca:
-1. Add ~:elpaca nil~ to prevent Elpaca from compiling the binary. (managed by Nix)
-
-The final result should look something similar to the code-block provided below.
-
-#+begin_src emacs-lisp
-(use-package pdf-tools
-  :elpaca nil)
-#+end_src
-
-***** BE WARNED!
-Do not attempt any of the steps below, because they could prevent =PDF-Tools= from recognizing the ~epdfinfo~ binary file!
-
-1. Use ~use-package~'s ~:defer~ functionality on =PDF-Tools=.
-2. Mention either ~pdf-tools-install~ or ~pdf-loader-install~ in your ~use-package~ definition.
+```emacs-lisp
+(use-package pdf-tools :elpaca nil)
+```
