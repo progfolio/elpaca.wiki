@@ -45,7 +45,7 @@ The following straight.el recipe keywords do not exist in Elpaca:
 - `:includes`
 - `:source` (planned feature, not yet implemented)
 - `:type`
-   If you were using `:type built-in`, you may need to push the package's features to `elpaca-ignored-dependencies` to prevent Elpaca from installing them as a dependency of another package. For exmaple:
+   If you were using `:type built-in`, you may need to push the package's features to `elpaca-ignored-dependencies` to prevent Elpaca from installing them as a dependency of another package. For example:
  
    ```emacs-lisp
    (cl-pushnew 'org elpaca-ignored-dependencies)
