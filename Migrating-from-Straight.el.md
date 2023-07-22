@@ -23,7 +23,7 @@ This will block until Elpaca processes everything it has queued up to the point 
 ```emacs-lisp
 (elpaca elpaca-use-package
   ;;Enable Elpaca's use-package support
-  (eplaca-use-package-mode)
+  (elpaca-use-package-mode)
   ;;Assume :elpaca t unless other value provided
   (setq elpaca-use-package-by-default t))
 ;; Block until package is installed/activated so we can use it at the top-level below.
