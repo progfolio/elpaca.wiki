@@ -37,8 +37,8 @@ This will block until Elpaca processes everything it has queued up to the point 
 ;; :general use-package keyword can be used below
 ```
 
-If you're making use of `after-init-hook` and/or `emacs-startup-hook` see:
-https://github.com/progfolio/elpaca/wiki/after-init-hook%3F-emacs-startup-hook%3F
+If you're making use of `after-init-hook` and/or `emacs-startup-hook` see
+the wiki page on [startup hooks](https://github.com/progfolio/elpaca/wiki/after-init-hook%3F-emacs-startup-hook%3F)
 
 ## Recipe keyword differences
 
