@@ -15,10 +15,20 @@ Any log view can be quickly copied for pasting in an issue via the `elpaca-ui-co
 ### Inspecting Recipes
 
 The `elpaca-info` command will show the menu-item recipe and the computed recipe (which accounts for any inheritance and modifications made to the recipe). Check to make sure the latter matches your expectations for what the recipe should be.
+If the recipe is missing, the menu item cache may be out of date or corrupted.
+Try `M-x elpaca-update-menus` in that case.
 
 ### Check the \*Warnings\* Buffer
 Elpaca may emit warnings in some cases.
 These can be found in the \*Warnings\* buffer.
+
+### Don't delete everything!
+
+It may seem easiest to remove the entire elpaca directory and start from scratch.
+This is only necessary in rare cases, and is wasteful in every other case.
+It's better to delete a single package via `M-x elpaca-delete`.
+You can also manually remove a single package by deleting it's folder under `$BUILDS/package-name` and `$REPOS/package-name`.
+If the package is declared in your init file, Elpaca should reinstall on the next start of Emacs.
 
 ## Requesting Support
 
