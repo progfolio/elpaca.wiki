@@ -30,6 +30,10 @@ It's better to delete a single package via `M-x elpaca-delete`.
 You can also manually remove a single package by deleting it's folder under `$BUILDS/package-name` and `$REPOS/package-name`.
 If the package is declared in your init file, Elpaca should reinstall on the next start of Emacs.
 
+## Rule out your configuration
+
+You can easily test Elpaca in a clean environment via the [elpaca-test macro](#https://github.com/progfolio/elpaca/wiki/Troubleshooting#the-elpaca-test-macro).
+
 ## Requesting Support
 
 Please ensure you've read the manual, wiki, and searched previous issues before opening a new support ticket.
@@ -60,7 +64,7 @@ You can also `M-: (setq backtrace-line-length nil)` in the \*Backtrace\* buffer,
 Elpaca comes with the `elpaca-test` macro to make testing in a clean environment easier.
 [Evaluating a test form](https://www.gnu.org/software/emacs/manual/html_node/efaq/Evaluating-Emacs-Lisp-code.html) will start a child Emacs process, install Elpaca and run the body of the test in a temporary environment. The test should be evaluated in a emacs-lisp-mode or lisp-interaction-mode buffer with lexical-binding enabled.
 
-Once the test has finished a for formatted results buffer will pop up. Please copy the entire contents of the results buffer, unaltered, when sharing results.
+Once the test has finished a for formatted results buffer will pop up. Please copy the entire contents of the results buffer, unaltered, when sharing results. Tests can also be run ineractively by adding `:intearctive t` to the test declaration.
 
 An example test result:
 
