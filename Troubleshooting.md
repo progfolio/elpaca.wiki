@@ -58,7 +58,10 @@ You can also `M-: (setq backtrace-line-length nil)` in the \*Backtrace\* buffer,
 ### The elpaca-test Macro
 
 Elpaca comes with the `elpaca-test` macro to make testing in a clean environment easier.
-Evaluating a test buffer will start a child Emacs process, install Elpaca and run the body of the test in a temporary environment. The test should be evaluated in a buffer with lexical-binding enabled and lisp-interaction-mode or emacs-lisp-mode enabled. Once the test has finished a for formatted results buffer will pop up. Please copy the entire contents of the results buffer, unaltered, when sharing results.
+[Evaluating a test form](https://www.gnu.org/software/emacs/manual/html_node/efaq/Evaluating-Emacs-Lisp-code.html) will start a child Emacs process, install Elpaca and run the body of the test in a temporary environment. The test should be evaluated in a buffer with lexical-binding enabled and lisp-interaction-mode or emacs-lisp-mode enabled.
+
+
+Once the test has finished a for formatted results buffer will pop up. Please copy the entire contents of the results buffer, unaltered, when sharing results.
 
 An example test result:
 
