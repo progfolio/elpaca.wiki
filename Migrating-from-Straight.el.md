@@ -46,7 +46,7 @@ The following straight.el recipe keywords do not exist in Elpaca:
 
 - `:flavor`
 - `:includes`
-- `:source` (planned feature, not yet implemented)
+- `:source`
 - `:type`
    If you were using `:type built-in`, you may need to push the package's features to `elpaca-ignored-dependencies` to prevent Elpaca from installing them as a dependency of another package. For example:
  
@@ -60,8 +60,10 @@ The following straight.el recipe keywords do not exist in Elpaca:
 The following straight.el recipe keywords have different semantics in Elpaca:
 
 - `:depth` only accepts `nil` and integer arguments
+- `:inherit` accepts nil, t, a menu symbol or list of menu symbols, subsuming straight.el's `:source` keyword.
 
 The following straight.el recipe keywords are replaced in Elpaca:
 
 - `:fork` is replaced by `:remotes`
+- `:source is replaced by `:inherit`
 
