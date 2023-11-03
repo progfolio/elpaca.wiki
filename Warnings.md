@@ -51,3 +51,11 @@ A list of a package's dependents can be obtained via the `elpaca-info` or `elpac
 
 A better solution is to move all declarations which require `elpaca-wait` before other declarations.
 This way, blocking is minimized and the benefit of the queue system is maximized.
+
+## Installer Version Mismatch
+
+>  "Elpaca installer version mismatch"
+
+This means the version of the installer in your init file is out of date.
+To solve this, review the [installer](https://github.com/progfolio/elpaca#installer) script, and replace the installer in your init with it.
+The warning should no longer appear after saving your init and restarting Emacs.
