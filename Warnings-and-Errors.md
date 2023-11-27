@@ -64,6 +64,6 @@ The warning should no longer appear after saving your init and restarting Emacs.
 
 # "Unable to determine recipe URL"
 
-The most likely cause of this is that a full recipe has not been provided. This can happen when a package has recently been added to an ELPA, but the user's menu for that ELPA has not been updated. Try `M-x elpaca-update-menus` and updating the menus before filing an issue for this error. You can use `elpaca-info` to see the menu-item and computed recipe for a package as well.
+The most likely cause of this is that a full recipe has not been provided. This can happen when a package has recently been added to an ELPA, but the user's menu for that ELPA has not been updated. Another cause could be the menu item cache has been corrupted. In either case, try `M-x elpaca-update-menus` and updating the menus before filing an issue for this error. You can use `elpaca-info` to see the menu-item and computed recipe for a package as well.
 
 If you are seeing the error and the package recipe is your own, you need to provide either a `:host` and `:repo` or `:repo` URL to tell Elpaca where to download the package.
