@@ -60,6 +60,20 @@ This means the version of the installer in your init file is out of date.
 To solve this, review the [installer](https://github.com/progfolio/elpaca#installer) script, and replace the installer in your init with it.
 The warning should no longer appear after saving your init and restarting Emacs.
 
+## Feature loaded early
+
+> [feature name] loaded before Elpaca activation
+
+This occurs when a feature is already loaded before Elpaca activates it.
+Usually this is a built-in feature.
+A common case:
+
+The user loads their init file via `org-babel-load-file`.
+The built-in Org mode is loaded to use `org-babel-load-file`.
+Within the init file, Org is queued by Elpaca.
+
+To fix this, either ensure that the feature is loaded *after* Elpaca has activated the package, or do not queue the package with Elpaca (see `elpaca-ignored-dependencies` if the package is being queued as a dependency of another).
+
 # Common Errors
 
 # "Unable to determine recipe URL"
