@@ -80,7 +80,7 @@ An example test result:
 
 <table>
 <tr><td>elpaca</td><td>cbd7fae HEAD -> master, origin/master, origin/HEAD</td>
-<tr><td>isntaller</td><td>0.5</td>
+<tr><td>installer</td><td>0.5</td>
 <tr><td>emacs</td><td>GNU Emacs 30.0.50 (build 1, x86_64-pc-linux-gnu, GTK+ Version 3.24.38, cairo version 1.17.8) of 2023-08-18</td>
 <tr><td>git</td><td>git version 2.41.0</td>
 </table>
