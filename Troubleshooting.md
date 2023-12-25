@@ -9,8 +9,6 @@ If you are having trouble with a package, its often useful to check the `elpaca-
 1. `M-x` `elpaca-log`
 2. In the log buffer use the `elpaca-ui-search` command (bound to  `s` by default)
 3. Alter the search query to filter for log entries for the example package: `example |`.
-
-Any log view can be quickly copied for pasting in an issue via the `elpaca-ui-copy` command (bound to `c` by default). Please use this command in favor of screen shots.
     
 ### Inspecting Recipes
 
@@ -132,3 +130,7 @@ git --version:  git version 2.41.0
 ```
 </details>
 
+# Prefer screenshots when sharing text
+
+Unless the issue is specifically graphical, please copy the text of any output, logs, etc instead of sharing images of the text.
+Text is searchable and easier to copy/paste/manipulate.
