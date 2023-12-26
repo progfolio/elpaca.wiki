@@ -130,7 +130,7 @@ git --version:  git version 2.41.0
 ```
 </details>
 
-# Prefer screenshots when sharing text
+# Prefer text over screenshots
 
 Unless the issue is specifically graphical, please copy the text of any output, logs, etc instead of sharing images of the text.
 Text is searchable and easier to copy/paste/manipulate.
