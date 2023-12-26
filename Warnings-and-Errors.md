@@ -91,4 +91,5 @@ Requires PKGNAME minimum version VERSION
 ```
 
 To fix this, update the dependency mentioned by `PKGNAME`.
+You can view both the dependent's minimum version requirements and each dependency's installed version via the `elpaca-info` command.
 
