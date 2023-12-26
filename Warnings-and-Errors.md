@@ -84,12 +84,33 @@ If you are seeing the error and the package recipe is your own, you need to prov
 
 ## Unmet version dependencies
 
-When a package's dependency's version is too low, it's order will fail. The log info will show:
+When a package dependency's version is too low, it's order will fail.
+The log info will show:
 
 ```
 Requires PKGNAME minimum version VERSION
 ```
 
-To fix this, update the dependency mentioned by `PKGNAME`.
 You can view both the dependent's minimum version requirements and each dependency's installed version via the `elpaca-info` command.
 
+To fix this, first try updating the dependency mentioned by `PKGNAME`.
+If that does not work, check to see if the dependency is correctly reporting a version.
+
+```emacs-lisp
+M-x elpaca-info PKGNAME
+```
+
+The `version` section of the info page should show a declared version (usually of the form "X.Y.Z") as well as a commit hash.
+If you only see a commit hash, you may need to modify the dependency's recipe to tell Elpaca how to get the version info.
+
+If the package stores its main elisp file in a non-standard subdirectory, adding the [:main recipe keyword](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#recipe-keyword-main) should help:
+
+```emacs-lisp
+(elpaca (PKGNAME :main "path/to/main/file.el"))
+```
+
+If the package does not store its version information in a `PKGNAME-pkg.el` file or the main elisp file's "Version" [metadata header](https://www.gnu.org/software/emacs/manual/html_node/elisp/Library-Headers.html), adding the [:version recipe keyword](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#recipe-keyword-version) may help:
+
+```emacs-lisp
+(elpaca (PKGNAME :version ;; function to return package's version...
+```
