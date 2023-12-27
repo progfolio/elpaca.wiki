@@ -82,6 +82,10 @@ The most likely cause of this is that a full recipe has not been provided. This 
 
 If you are seeing the error and the package recipe is your own, you need to provide either a `:host` and `:repo` or `:repo` URL to tell Elpaca where to download the package.
 
+## "Unable to find main elisp file"
+
+This error is usually do to a package's main elisp file having an unusual naming convention or location. It can usually be solved by adding the [:main recipe keyword](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#recipe-keyword-main) to the package recipe.
+
 ## Unmet version dependencies
 
 When a package dependency's version is too low, it's order will fail.
