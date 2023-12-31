@@ -1,5 +1,14 @@
 # Common Warnings
 
+## "Unable to determine elpaca-core-date"
+
+The `elpaca-core-date` variable is used when checking built-in package versions against MELPA's date-versioning scheme. This variable should be automatically set for supported Emacs releases. If you are running a development [version of Emacs](https://www.gnu.org/software/emacs/manual/html_node/elisp/Version-Info.html), you will see this warning. To fix it, set the `elpaca-core-date` variable to a `YYYYMMDD` version list corresponding to the build date for your Emacs version. This should be set before elpaca.el is loaded. Above the installer script is a good spot. e.g.
+
+```emacs-lisp
+(setq elpaca-core-date '(20240101)) ;; This version of Emacs was built on 2024-01-01
+;;Installer script below...
+```
+
 ## Duplicate Item Warnings
 
 > Duplicate item queued: [ITEM] 
