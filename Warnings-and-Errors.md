@@ -116,7 +116,7 @@ M-x elpaca-info PKGNAME
 The `version` section of the info page should show a declared version (usually of the form "X.Y.Z") as well as a commit hash.
 If you only see a commit hash, you may need to modify the dependency's recipe to tell Elpaca how to get the version info.
 
-In some cases (hl-todo, for example), package authors rely solely on git tags to record release information. This information cannot be found when a shallow clone is used. The recipe can be altered to use a full clone via the `[:depth recipe keyword](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#recipe-keyword-depth). e.g.
+In some cases (hl-todo, for example), package authors rely solely on git tags to record release information. This information cannot be found when a shallow clone is used. The recipe can be altered to use a full clone via the [:depth recipe keyword](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#recipe-keyword-depth). e.g.
 
 ```emacs-lisp
 (elpaca (hl-todo :depth nil))
