@@ -8,7 +8,7 @@ The `elpaca-core-date` variable is used when checking built-in package versions 
 (setq elpaca-core-date '(20240101)) ;; This version of Emacs was built on 2024-01-01
 ;;Installer script below...
 ```
-
+If you are running a stable release of Emacs (`emacs-version` only has two numbers. e.g. 27.1), this is likely a bug. Please report it.
 ## Duplicate Item Warnings
 
 > Duplicate item queued: [ITEM] 
