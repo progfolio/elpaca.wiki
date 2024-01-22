@@ -40,6 +40,12 @@ This will block until Elpaca processes everything it has queued up to the point 
 If you're making use of `after-init-hook` and/or `emacs-startup-hook` see
 the wiki page on [startup hooks](https://github.com/progfolio/elpaca/wiki/after-init-hook%3F-emacs-startup-hook%3F)
 
+## Package Versioning
+
+Straight.el does not currently check that a package's dependencies meet its minimum version requirements.
+Elpaca does. See the [warnings and errors](https://github.com/progfolio/elpaca/wiki/Warnings-and-Errors) and [troubleshooting](https://github.com/progfolio/elpaca/wiki/Troubleshooting) pages for solutions to common possible errors.
+
+
 ## Recipe keyword differences
 
 The following straight.el recipe keywords do not exist in Elpaca:
