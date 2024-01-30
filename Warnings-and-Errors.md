@@ -95,7 +95,7 @@ If you are seeing the error and the package recipe is your own, you need to prov
 
 This error is usually do to a package's main elisp file having an unusual naming convention or location. It can usually be solved by adding the [:main recipe keyword](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#recipe-keyword-main) to the package recipe.
 
-## Unmet version dependencies
+## Unmet dependency version
 
 When a package dependency's version is too low, it's order will fail.
 The log info will show:
