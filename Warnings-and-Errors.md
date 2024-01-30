@@ -122,6 +122,13 @@ In some cases (hl-todo, for example), package authors rely solely on git tags to
 (elpaca (hl-todo :depth nil))
 ```
 
+Package authors commonly denote "version release tags" by prepending a version number with "v". e.g. "v1.0". This is not always the case, though. The `:version-regexp` keyword can be used to match/extract the meaningful version information from the repository's tags in those cases. For example:
+
+```emacs-lisp
+;; Tags are "0.5", "0.6", "0.7"... no "v" prefix
+(elpaca (key-chord :depth nil :version-regexp "\\(?:[[:digit:]]+\\.[[:digit:]]+\\)"))
+```
+
 If the package stores its main elisp file in a non-standard subdirectory, adding the [:main recipe keyword](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#recipe-keyword-main) should help:
 
 ```emacs-lisp
