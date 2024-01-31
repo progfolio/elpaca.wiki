@@ -11,7 +11,7 @@ The `elpaca-core-date` variable is used when checking built-in package versions 
 If you are running a stable release of Emacs (`emacs-version` only has two numbers. e.g. 27.1), this is likely a bug. Please report it.
 ## Duplicate Item Warnings
 
-> Duplicate item queued: [ITEM] 
+> Duplicate item queued: [ID] 
 
 If you encounter this warning, you most likely have multiple declarations attempting to queue the same item.
 e.g.
