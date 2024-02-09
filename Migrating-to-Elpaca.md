@@ -1,6 +1,4 @@
-# Migrating from Straight.el to Elpaca
-
-## Use-package Integration
+# Use-package Integration
 
 Elpaca integrates with use-package via `elpaca-use-package-mode`.
 With the mode enabled, use-package's `:ensure` keyword accepts the following values:
@@ -31,7 +29,7 @@ With the mode enabled, use-package's `:ensure` keyword accepts the following val
   (use-package not-in-elpa :ensure (:host github :repo "user/not-in-elpa"))
   ```
 
-## Asynchronicity
+# Asynchronicity
 
 Because Elpaca does most of its work asynchronously, you may need to rework configuration which relied on straight's synchronicity.
 For example, in order to use Elpaca's use-package integration at the top-level of your init file, you'll need to call `elpaca-wait`.
@@ -54,6 +52,8 @@ This will block until Elpaca processes everything it has queued up to the point 
 
 If you're making use of `after-init-hook` and/or `emacs-startup-hook` see
 the wiki page on [startup hooks](https://github.com/progfolio/elpaca/wiki/after-init-hook%3F-emacs-startup-hook%3F)
+
+# Migrating from Straight.el to Elpaca
 
 ## Package Versioning
 
