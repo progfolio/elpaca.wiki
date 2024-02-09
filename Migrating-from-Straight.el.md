@@ -2,17 +2,34 @@
 
 ## Use-package Integration
 
-Elpaca integrates with use-package similarly to how straight.el does.
-`elpaca-use-package-mode` installs the `:elpaca` use-package keyword.
-Specifying `:elpaca nil` in a use-package declaration temporarily turns off `elpaca-use-pacakge-mode` for that declaration.
-For example, when configuring a built-in feature:
+Elpaca integrates with use-package via `elpaca-use-package-mode`.
+With the mode enabled, use-package's `:ensure` keyword accepts the following values:
 
-```emacs-lisp
-(use-package example-built-in-feature
-  :elpaca nil
-  :config ;etc
-)
-```
+- `t`: Install a package with an ID matching the feature name.
+   ```emacs-lisp
+   (use-package feature-name :ensure t)
+   ;; Roughly expands to:
+   (elpaca feature-name)
+   ```
+   The same behavior can be implied by setting `use-package-always-ensure` non-nil.
+
+- `nil`: Ignore Elpaca integration
+  ```emacs-lisp
+   (use-package built-in :ensure nil) ;; Don't try to install built-in feature
+  ```
+
+- An `ID` symbol: Install the package which matches ID
+  ```emacs-lisp
+   ;; The package provides "feature", but is advertised in package menus as "some-other-name"
+   (use-package feature :ensure some-other-name)
+  ```
+
+- An `order`: Install the package based off the order.
+  ```emacs-lisp
+  (use-package not-in-elpa :ensure (not-in-elpa :host github :repo "user/not-in-elpa"))
+  ;; You can optionally drop the ID in the order if it matches the use-package feature NAME.
+  (use-package not-in-elpa :ensure (:host github :repo "user/not-in-elpa"))
+  ```
 
 ## Asynchronicity
 
@@ -23,12 +40,10 @@ This will block until Elpaca processes everything it has queued up to the point 
 ```emacs-lisp
 (elpaca elpaca-use-package
   ;;Enable Elpaca's use-package support
-  (elpaca-use-package-mode)
-  ;;Assume :elpaca t unless other value provided
-  (setq elpaca-use-package-by-default t))
+  (elpaca-use-package-mode))
 ;; Block until package is installed/activated so we can use it at the top-level below.
 (elpaca-wait)
-;; Now we can use the :elpaca use-package keyword.
+;; Now we can use the :ensure use-package keyword.
 ;; You'll want to call `elpaca-wait` after other packages which are required at the top-level of your init.
 ;; For example, general.el is a popular keybinding library which adds its own use-package keyword.
 (use-package general)
