@@ -86,5 +86,5 @@ The following straight.el recipe keywords have different semantics in Elpaca:
 The following straight.el recipe keywords are replaced in Elpaca:
 
 - `:fork` is replaced by `:remotes`
-- `:source is replaced by `:inherit`
+- `:source` is replaced by `:inherit`
 
