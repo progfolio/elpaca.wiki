@@ -5,6 +5,6 @@ You can add the following to the end of your init file if you must rely on `afte
 
 ```emacs-lisp
 ;;END OF INIT FILE
-(setq elpaca-after-init-time (current-time)) ;; prevents `elpaca-after-init-hook` from running later.
+(setq elpaca-after-init-time (or elpaca-after-init-time (current-time))) ;; prevents `elpaca-after-init-hook` from running later.
 (elpaca-wait)
 ```
