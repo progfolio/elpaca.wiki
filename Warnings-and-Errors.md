@@ -87,9 +87,30 @@ To fix this, either ensure that the feature is loaded *after* Elpaca has activat
 
 ## "Unable to determine recipe URL"
 
-The most likely cause of this is that a full recipe has not been provided. This can happen when a package has recently been added to an ELPA, but the user's menu for that ELPA has not been updated. Another cause could be the menu item cache has been corrupted. In either case, try `M-x elpaca-update-menus` and updating the menus before filing an issue for this error. You can use `elpaca-info` to see the menu-item and computed recipe for a package as well.
+The most likely cause of this is that a full recipe has not been provided. 
 
-If you are seeing the error and the package recipe is your own, you need to provide either a `:host` and `:repo` or `:repo` URL to tell Elpaca where to download the package.
+Common causes:
+
+1. A `use-package` declaration incorrectly declares `:ensure t` (or it is implied by `use-package-always-defer`) for a built-in pakcage or a subfeature of another package.
+   To solve this add `:ensure nil` to the `use-package` declaration. For example:
+
+   ```emacs-lisp
+   (use-package latex :ensure nil) ; "latex" is a subfeature provided by the auctex package. It is not published as a standalone package.
+   (use-package emacs :ensure nil) ; The "emacs" feature is a pseudo-feature provided by Emacs, it should be treated like a built-in package.
+   ```
+
+2. The package has recently been added to an ELPA, but the user's menu for that ELPA has not been updated.
+   `M-x elpaca-update-menus` to update before retrying installation.
+
+3. The menu item cache has been corrupted. Try `M-x elpaca-update-menus` before filing an issue.
+   You can use `elpaca-info` to see the menu-item and computed recipe for a package as well.
+
+4. The provided recipe is incomplete. For example, the package recipe is your own package and the [`:repo` recipe keyword](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#recipe-keyword-repo) has not been declared. Add the `:repo` recipe keyword to the package's declaration. e.g.
+
+   ```emacs-lisp
+   (elpaca (hip-new-package :host github :repo "user/hip-new-package"))
+   (use-package my-local-package :ensure (:repo "/path/to/my-local-package"))
+   ```
 
 ## "Unable to find main elisp file"
 
