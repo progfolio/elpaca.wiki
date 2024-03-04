@@ -161,3 +161,14 @@ If the package does not store its version information in a `PKGNAME-pkg.el` file
 ```emacs-lisp
 (elpaca (PKGNAME :version ;; function to return package's version...
 ```
+
+## "Too many open files"
+
+Elpaca spawns sub-processes which use file handles.
+Operating systems limit how many of these can be used at once.
+If an order is failing due to this error set `elpaca-queue-limit` to a lower number.
+e.g.
+
+```emacs-lisp
+(setq elpaca-queue-limit 30)
+```
