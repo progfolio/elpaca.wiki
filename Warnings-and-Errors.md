@@ -122,7 +122,7 @@ When a package dependency's version is too low, it's order will fail.
 The log info will show:
 
 ```
-Requires PKGNAME minimum version VERSION
+PACKAGE installed version X lower than min required Y
 ```
 
 You can view both the dependent's minimum version requirements and each dependency's installed version via the `elpaca-info` command.
