@@ -1,3 +1,5 @@
+_NOTE: The following function is borrowed from [unpackaged.el](https://github.com/alphapapa/unpackaged.el#reload-a-packages-features) and is licensed under the GPLv3+._
+
 After updating a package with `elpaca-pull` (or, equivalently, with `elpaca-fetch` followed by `elpaca-merge`), you may want to reload its features without having to restart Emacs. This can be done with the following command:
 
 ``` emacs-lisp
