@@ -5,7 +5,7 @@ Try these first before requesting support:
 ### Check your Network Connection
 
 Elpaca pulls package recipes from various websites.
-You need to be connected to the internet during the initial install.
+You need to be connected to the internet during the initial install and during most package installations.
 Occasionally, a website (gnu.org, github.com, etc) will experience downtime.
 Double check that you can connect to these sites with your web browser.
 
