@@ -2,6 +2,13 @@
 
 Try these first before requesting support:
 
+### Check your Network Connection
+
+Elpaca pulls package recipes from various websites.
+You need to be connected to the internet during the initial install.
+Occasionally, a website (gnu.org, github.com, etc) will experience downtime.
+Double check that you can connect to these sites with your web browser.
+
 ### Inspecting Logs
 
 If you are having trouble with a package, its often useful to check the `elpaca-log` buffer and [search for the package(s) in question](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#searching). For example, if the package "example" fails to build:
