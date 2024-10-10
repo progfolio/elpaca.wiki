@@ -80,7 +80,7 @@ The following straight.el recipe keywords do not exist in Elpaca:
 
 The following straight.el recipe keywords have different semantics in Elpaca:
 
-- `:depth` only accepts `nil` and integer arguments
+- `:depth` accepts an integer, `nil`, `'blobless', or `'treeless`. A full repository clone is specified by`:depth nil`. See [ https://git-scm.com/docs/partial-clone]( https://git-scm.com/docs/partial-clone) for the meaning of blobless and treeless. 
 - `:inherit` accepts nil, t, a menu symbol or list of menu symbols, subsuming straight.el's `:source` keyword.
 
 The following straight.el recipe keywords are replaced in Elpaca:
