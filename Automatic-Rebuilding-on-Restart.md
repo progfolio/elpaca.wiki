@@ -36,7 +36,7 @@ will install `progfolio/doct`, but then if you manually make changes to the sour
 With `use-package`:
 
 ```elisp
-(use-package evil-god-toggle
+(use-package doct
   :ensure (:host github :repo "progfolio/doct" :build (+elpaca/build-if-new)))
 
 ```
