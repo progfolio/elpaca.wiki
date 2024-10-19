@@ -27,7 +27,7 @@ Declare the function
 
 and then 
 
-```
+```elisp
 (elpaca (doct :host github :repo "progfolio/doct" :build (+elpaca/build-if-new)))
 ```
 
@@ -35,7 +35,7 @@ will install `progfolio/doct`, but then if you manually make changes to the sour
 
 With `use-package`:
 
-```
+```elisp
 (use-package evil-god-toggle
   :ensure (:host github :repo "progfolio/doct" :build (+elpaca/build-if-new)))
 
