@@ -20,3 +20,5 @@ e.g.
 ```elisp
 (elpaca (doct :host github :repo "progfolio/doct" :build (+elpaca/build-if-new)))
 ```
+
+The package will be rebuilt when Emacs is started and the source code is newer than the compiled elisp.
