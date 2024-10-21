@@ -1,14 +1,4 @@
-By default, elpaca clones package repositories to  `[user-emacs-directory]/[elpaca-directory]/[elpaca-repos-directory]`.
-
-A common value for this path is `~/.emacs/elpaca/repos`. Built packages are then `elpaca-builds-directory` which is very commonly `~/.emacs/elpaca/builds`.
-
-A common development practice for emacs packages might be to work directly in a repository in `~/.emacs/elpaca/repos`.   Changes to that source code, however, will not take effect until `M-x elpaca-rebuild` is called for that package.  This can be an annoying thing to remember to do for every source  code change you test.  
-
-A workaround for this is shown in a [comment in issue 368](https://github.com/progfolio/elpaca/issues/368#issuecomment-2391501469).  
-
-To summarize:
-
-Declare the function
+In order to automatically rebuild packages which are housed in the `elpaca-repos-directory` a custom build function can be added to a package's recipe:
 
 ```elisp
   (defun +elpaca/build-if-new (e)
@@ -25,18 +15,8 @@ Declare the function
     (elpaca--continue-build e))
 ```
 
-and then 
+e.g.
 
 ```elisp
 (elpaca (doct :host github :repo "progfolio/doct" :build (+elpaca/build-if-new)))
-```
-
-will install `progfolio/doct`, but then if you manually make changes to the source code in `~/.emacs/elpaca/repos/doct`, `doct` will be automatically rebuilt when you restart emacs, so you don't have to do the rebuild manually each time.
-
-With `use-package`:
-
-```elisp
-(use-package doct
-  :ensure (:host github :repo "progfolio/doct" :build (+elpaca/build-if-new)))
-
 ```
