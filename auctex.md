@@ -1,6 +1,29 @@
 # Recipe
+## AUCTeX version 14.0.7 or later (Oct 5, 2024)
+The `auctex` package requires a special recipe that will build the package and set the `AUCTeX-version` variable:
 
-The `auctex` package requires a special recipe, and the current recommended recipe as of Dec 27, 2023 (see [comment](https://github.com/progfolio/elpaca/issues/191#issuecomment-1870453017)) is:
+```emacs-lisp
+(auctex :repo "https://git.savannah.gnu.org/git/auctex.git" :branch "main"
+        :pre-build (("make" "elpa"))
+        :build (:not elpaca--compile-info) ;; Make will take care of this step
+        :files ("*.el" "doc/*.info*" "etc" "images" "latex" "style")
+        :version (lambda (_) (require 'auctex) AUCTeX-version))
+```
+
+# Old Recipes
+## AUCTeX versions before 14.0.7 
+Before v14.0.7 `AUCTeX-version` was defined in `tex-site.el` so the correct recipe was
+
+```emacs-lisp
+(auctex :repo "https://git.savannah.gnu.org/git/auctex.git" :branch "main"
+        :pre-build (("make" "elpa"))
+        :build (:not elpaca--compile-info) ;; Make will take care of this step
+        :files ("*.el" "doc/*.info*" "etc" "images" "latex" "style")
+        :version (lambda (_) (require 'tex-site) AUCTeX-version))
+```
+
+## Before Apr 28, 2024 
+Before Apr 28, 2024 the recommended recipe was:
 
 ```elisp
 (auctex :pre-build (("./autogen.sh")
@@ -14,21 +37,4 @@ The `auctex` package requires a special recipe, and the current recommended reci
         :version (lambda (_) (require 'tex-site) AUCTeX-version))
 ```
 
-As of Apr 28, 2024 a simpler recipe can be used,
-```emacs-lisp
-(auctex :repo "https://git.savannah.gnu.org/git/auctex.git" :branch "main"
-        :pre-build (("make" "elpa"))
-        :build (:not elpaca--compile-info) ;; Make will take care of this step
-        :files ("*.el" "doc/*.info*" "etc" "images" "latex" "style")
-        :version (lambda (_) (require 'tex-site) AUCTeX-version))
-```
-See https://lists.gnu.org/archive/html/auctex-devel/2024-04/msg00089.html and the other messages in the thread.
-
-As of AUCTeX version 14.0.7 (Oct 5, 2024), the variable `AUCTeX-version` has been moved out of `tex-site.el` and into `auctex.el`. Thus the `:version` form of the above recipe should be modified slightly.
-```emacs-lisp
-(auctex :repo "https://git.savannah.gnu.org/git/auctex.git" :branch "main"
-        :pre-build (("make" "elpa"))
-        :build (:not elpaca--compile-info) ;; Make will take care of this step
-        :files ("*.el" "doc/*.info*" "etc" "images" "latex" "style")
-        :version (lambda (_) (require 'auctex) AUCTeX-version))
-```
+due to an upstream issue. See [this comment on issue 191](https://github.com/progfolio/elpaca/issues/191#issuecomment-1870453017)) and https://lists.gnu.org/archive/html/auctex-devel/2024-04/msg00089.html and the other messages in the thread.
