@@ -10,6 +10,8 @@ The `auctex` package requires a special recipe that will build the package and s
         :version (lambda (_) (require 'auctex) AUCTeX-version))
 ```
 
+The `:version` property can be omitted and elpaca will pick it from the `Version` header.
+
 # Old Recipes
 ## AUCTeX versions before 14.0.7 
 Before v14.0.7 `AUCTeX-version` was defined in `tex-site.el` so the correct recipe was
