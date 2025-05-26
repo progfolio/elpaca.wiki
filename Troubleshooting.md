@@ -8,20 +8,14 @@ Elpaca pulls package recipes from various websites.
 You need to be connected to the internet during the initial install and during most package installations.
 Occasionally, a website (gnu.org, github.com, etc) will experience downtime.
 Double check that you can connect to these sites with your web browser.
-
-### Inspecting Logs
-
-If you are having trouble with a package, its often useful to check the `elpaca-log` buffer and [search for the package(s) in question](https://github.com/progfolio/elpaca/blob/master/doc/manual.md#searching). For example, if the package "example" fails to build:
-
-1. `M-x` `elpaca-log`
-2. In the log buffer use the `elpaca-ui-search` command (bound to  `s` by default)
-3. Alter the search query to filter for log entries for the example package: `example |`.
-    
-### Inspecting Recipes
+  
+### Inspecting Logs and Recipes
 
 The `elpaca-info` command will show the menu-item recipe and the computed recipe (which accounts for any inheritance and modifications made to the recipe). Check to make sure the latter matches your expectations for what the recipe should be.
 If the recipe is missing, the menu item cache may be out of date or corrupted.
 Try `M-x elpaca-update-menus` in that case.
+
+The `elpaca-info` buffer will also contain a full log for the package, which is often useful for debugging and reporting issues.
 
 ### Check the \*Warnings\* Buffer
 Elpaca may emit warnings in some cases.
@@ -35,9 +29,12 @@ It's better to delete a single package via `M-x elpaca-delete`.
 You can also manually remove a single package by deleting it's folder under `$BUILDS/package-name` and `$REPOS/package-name`.
 If the package is declared in your init file, Elpaca should reinstall on the next start of Emacs.
 
-## Rule out your configuration
+## Rule out your configuration and Environment
 
 You can easily test Elpaca in a clean environment via the [elpaca-test macro](#https://github.com/progfolio/elpaca/wiki/Troubleshooting#the-elpaca-test-macro).
+
+Please make sure you are filing bugs against stable versions of Emacs.
+Development versions of Emacs are not officially supported.
 
 ## Requesting Support
 
