@@ -6,7 +6,7 @@ Go edit your [Elpaca init snippet](https://github.com/progfolio/elpaca#installat
 
 ```elisp
 (defvar elpaca-builds-directory 
-  (expand-file-name (concat "builds-" emacs-version)) elpaca-directory))
+  (expand-file-name (concat "builds-" emacs-version) elpaca-directory))
 ```
 
 This results in keeping a separate collection of .elc artifacts per Emacs version.
