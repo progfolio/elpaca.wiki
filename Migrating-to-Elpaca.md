@@ -39,14 +39,11 @@ This will block until Elpaca processes everything it has queued up to the point 
 (elpaca elpaca-use-package
   ;;Enable Elpaca's use-package support
   (elpaca-use-package-mode))
-;; Block until package is installed/activated so we can use it at the top-level below.
-(elpaca-wait)
+
 ;; Now we can use the :ensure use-package keyword.
-;; You'll want to call `elpaca-wait` after other packages which are required at the top-level of your init.
+;; You'll want to use the `:wait` recipe keyword for packages which are required at the top-level of your init.
 ;; For example, general.el is a popular keybinding library which adds its own use-package keyword.
-(use-package general :ensure t)
-;; wait so we can use the :general use-package keyword below
-(elpaca-wait)
+(use-package general :ensure (:wait t))
 ;; :general use-package keyword can be used below
 ```
 
