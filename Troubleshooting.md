@@ -25,7 +25,7 @@ These can be found in the \*Warnings\* buffer.
 
 It may seem easiest to remove the entire elpaca directory and start from scratch.
 This is only necessary in rare cases, and is wasteful in every other case.
-It also makes it tougher to debug issues.
+It also makes it tougher to debug issues, because the "evidence" of the original issue is gone.
 It's better to delete a single package via `M-x elpaca-delete`.
 You can also manually remove a single package by deleting it's folder under `$BUILDS/package-name` and `$REPOS/package-name`.
 If the package is declared in your init file, Elpaca should reinstall on the next start of Emacs.
