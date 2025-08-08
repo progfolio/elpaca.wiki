@@ -25,6 +25,7 @@ These can be found in the \*Warnings\* buffer.
 
 It may seem easiest to remove the entire elpaca directory and start from scratch.
 This is only necessary in rare cases, and is wasteful in every other case.
+It also makes it tougher to debug issues.
 It's better to delete a single package via `M-x elpaca-delete`.
 You can also manually remove a single package by deleting it's folder under `$BUILDS/package-name` and `$REPOS/package-name`.
 If the package is declared in your init file, Elpaca should reinstall on the next start of Emacs.
@@ -34,6 +35,7 @@ If the package is declared in your init file, Elpaca should reinstall on the nex
 You can easily test Elpaca in a clean environment via the [elpaca-test macro](#https://github.com/progfolio/elpaca/wiki/Troubleshooting#the-elpaca-test-macro).
 
 Please make sure you are filing bugs against stable versions of Emacs.
+Please make sure bugs are filed against the latest version of Elpaca, as the issue may already be fixed.
 Development versions of Emacs are not officially supported.
 
 ## Requesting Support
