@@ -33,10 +33,7 @@ Some elisp to automate this, provided by [mplanchard](https://github.com/mplanch
 ```emacs-lisp
 (defun my/nixos-p ()
   "Return t if operating system is NixOS, nil otherwise."
-  (and (file-exists-p "/etc/os-release")
-       (with-temp-buffer
-         (insert-file-contents "/etc/os-release")
-         (re-search-forward "^ID=nixos$" nil t))))
+  (file-exists-p "/etc/NIXOS"))
 
 (defun my/nixos/get-emacs-build-date ()
   "Return NixOS Emacs build date."
