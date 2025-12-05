@@ -1,10 +1,7 @@
 # How to change a command's log query
 
 See the `elpaca-log-command-queries` variable and the following examples.
-The variable should be set *after* elpaca-log has been loaded.
-You can ensure this by wrapping the forms in `with-eval-after-load` forms:
 
-https://www.gnu.org/software/emacs/manual/html_node/elisp/Hooks-for-Loading.html
 
 Filter by `#latest` search tag when the `elpaca-rebuild` command is run:
 
