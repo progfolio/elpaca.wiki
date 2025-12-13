@@ -1,5 +1,7 @@
 ## Recipe
 
+zmq will download a binary from Github upon first installation when the Emacs module isn't found on disk and when a precompiled binary is available. Many corporate security monitoring system will flag this as suspicious malware behavior, in such a case, you'll have to compile the module yourself during installation.
+
 ```elisp
 (use-package zmq
   :ensure `(zmq :pre-build
