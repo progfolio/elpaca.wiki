@@ -1,4 +1,6 @@
 # Recipe
+As of February 20, 2026, auctex is reported to build without the special recipe below.
+
 ## AUCTeX version 14.0.7 or later (Oct 5, 2024)
 The `auctex` package requires a special recipe that will build the package and set the `AUCTeX-version` variable:
 
