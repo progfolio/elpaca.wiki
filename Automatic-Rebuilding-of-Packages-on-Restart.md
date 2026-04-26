@@ -18,7 +18,7 @@ In order to automatically rebuild packages which are housed in the `elpaca-repos
 e.g.
 
 ```elisp
-(elpaca (doct :host github :repo "progfolio/doct" :build (+elpaca/build-if-new)))
+(elpaca (doct :host github :repo "progfolio/doct" :build (:sub elpaca--clone +elpaca/build-if-new)))
 ```
 
 The package will be rebuilt when Emacs is started and the source code is newer than the compiled elisp.
