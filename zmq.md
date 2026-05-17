@@ -4,15 +4,23 @@ zmq will [download a binary](https://github.com/nnicandro/emacs-zmq/blob/fe856c4
 
 ```elisp
 (use-package zmq
-  :ensure `(zmq :pre-build
-                ,(let ((emacs (elpaca--emacs-path)))
-                   (list "make" "-e" (when emacs (concat "EMACS=" emacs))))
-                :post-build
-                ,(let* ((recipe (elpaca<-recipe (elpaca<-create 'zmq)))
-                        (repo-dir (elpaca-repo-dir recipe))
-                        (build-dir (elpaca-build-dir recipe))
-                        (module-file-name (format "emacs-zmq%s" module-file-suffix))
-                        (src (file-name-concat repo-dir module-file-name))
-                        (dest (file-name-concat build-dir module-file-name)))
-                   `(make-symbolic-link ,src ,dest))))
+  :ensure (zmq :build
+               (:after
+                elpaca-build-link
+                (lambda (e)
+                  (elpaca--signal e "Buildng ZMQ module" 'info)
+                  (let ((default-directory (elpaca<-build-dir e))
+                        (emacs (elpaca--emacs-path)))
+                    (elpaca--make-process e
+                      :name "build-zmq-module"
+                      :command (list "make" "-e" (when emacs (concat "EMACS=" emacs)))
+                      :sentinel (lambda (process event)
+                                  (let* ((e (process-get process :elpaca))
+                                         (finished (equal event "finished\n")))
+                                    (elpaca--propertize-subprocess process)
+                                    (elpaca--continue-build
+                                     e
+                                     (if finished
+                                         "ZMQ module compiled"
+                                       (concat "ZMQ module compilation failure: " (string-trim event))))))))))))
 ```
