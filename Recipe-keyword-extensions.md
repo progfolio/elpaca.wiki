@@ -21,7 +21,7 @@ Useful for when the package being installed loads a feature which is already loa
 `:shadows t` will attempt to unload the feature named by the Elpaca ID.
 e.g.
 
-```
+```emacs-lisp
 ;; unloads the "example" feature prior to activating the version installed by Elpaca.
 (elpaca (example :shadows t))
 ```
