@@ -8,7 +8,7 @@ zmq will [download a binary](https://github.com/nnicandro/emacs-zmq/blob/fe856c4
                (:after
                 elpaca-build-link
                 (lambda (e)
-                  (elpaca--signal e "Buildng ZMQ module" 'info)
+                  (elpaca-note e "Buildng ZMQ module")
                   (let ((default-directory (elpaca<-build-dir e))
                         (emacs (elpaca--emacs-path)))
                     (elpaca--make-process e
@@ -18,9 +18,10 @@ zmq will [download a binary](https://github.com/nnicandro/emacs-zmq/blob/fe856c4
                                   (let* ((e (process-get process :elpaca))
                                          (finished (equal event "finished\n")))
                                     (elpaca--propertize-subprocess process)
-                                    (elpaca--continue-build
-                                     e
-                                     (if finished
-                                         "ZMQ module compiled"
-                                       (concat "ZMQ module compilation failure: " (string-trim event))))))))))))
+                                    (if finished
+                                        (elpaca-note e "ZMQ module compiled")
+                                      (elpaca--fail
+                                       e
+                                       (concat "ZMQ module compilation failure: " (string-trim event))))
+                                    (elpaca-continue e)))))))))
 ```
