@@ -14,14 +14,16 @@ zmq will [download a binary](https://github.com/nnicandro/emacs-zmq/blob/fe856c4
                     (elpaca--make-process e
                       :name "build-zmq-module"
                       :command (list "make" "-e" (when emacs (concat "EMACS=" emacs)))
-                      :sentinel (lambda (process event)
-                                  (let* ((e (process-get process :elpaca))
-                                         (finished (equal event "finished\n")))
-                                    (elpaca--propertize-subprocess process)
-                                    (if finished
-                                        (elpaca-note e "ZMQ module compiled")
-                                      (elpaca--fail
-                                       e
-                                       (concat "ZMQ module compilation failure: " (string-trim event))))
-                                    (elpaca-continue e)))))))))
+                      :sentinel
+                      (lambda (process _event)
+                        (when-let* (((memq (process-status process) '(exit signal)))
+                                    (e (process-get process :elpaca))
+                                    ((not (memq (elpaca<-status e) '(finished failed)))))
+                          (elpaca--propertize-subprocess process)
+                          (if (= (process-exit-status process) 0)
+                              (progn
+                                (elpaca-note e "ZMQ module compiled")
+                                (elpaca-continue e))
+                            (elpaca-note e "Subprocess error (see previous log entries)")
+                            (elpaca--fail e "Subprocess error (see previous log entries)"))))))))))
 ```
