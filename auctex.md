@@ -1,6 +1,17 @@
 # Recipe
 As of February 20, 2026, auctex is reported to build without the special recipe below.
 
+## Updated recipe using `elpaca-defscript`:
+
+```emacs-lisp
+(elpaca `(auctex
+          :files ("*.el" "doc/auctex.texi" "doc/preview-latex.texi"
+                  "etc" "images" "latex" "style")
+          :build ((:before elpaca-build-link
+                           ,(elpaca-defscript +elpaca-build-auctex (:type system)
+                              ("make" "elpa"))))))
+```
+
 ## AUCTeX version 14.0.7 or later (Oct 5, 2024)
 The `auctex` package requires a special recipe that will build the package and set the `AUCTeX-version` variable:
 
